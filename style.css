@@ -1,0 +1,168 @@
+:root {
+  --bg: #f2f2f2;
+  --calc-bg: #ffffff;
+  --text: #000;
+  --btn: #e0e0e0;
+  --operator: #ff9500;
+  --equals: #34c759;
+}
+
+body.dark {
+  --bg: #1f1f2e;
+  --calc-bg: #2c2c3a;
+  --text: #fff;
+  --btn: #444;
+}
+
+body {
+  background: var(--bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.3s ease;
+}
+
+.calculator {
+  background: var(--calc-bg);
+  padding: 20px;
+  width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  transition: background 0.3s ease;
+}
+
+h2 {
+  text-align: center;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+#theme-toggle {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--btn);
+  color: var(--text);
+}
+
+#display {
+  width: 100%;
+  height: 55px;
+  font-size: 26px;
+  text-align: right;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  margin-bottom: 15px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  padding: 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--btn);
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.operator {
+  background: var(--operator);
+  color: white;
+}
+
+.equals {
+  background: var(--equals);
+  grid-row: span 2;
+  color: white;
+}
+
+.clear {
+  background: #ff3b30;
+  color: white;
+}
+
+.delete {
+  background: #5856d6;
+  color: white;
+}
+
+.zero {
+  grid-column: span 2;
+}
+/* Warning animation */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Warning animation for division by zero */
+@keyframes flashRed {
+  0%   { background-color: #ffdddd; color: #ff0000; }
+  50%  { background-color: #ff4444; color: #fff; }
+  100% { background-color: var(--calc-bg); color: var(--text); }
+}
+
+.flash {
+  animation: flashRed 0.5s ease;
+}
+.history {
+  min-height: 50px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--btn);
+  border-radius: 8px;
+  padding: 5px 10px;
+  margin-bottom: 10px;
+}
+
+/* Optional: style each history line */
+.history p {
+  margin: 0;
+  padding: 2px 0;
+}
+#clear-history {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ff3b30;
+  color: white;
+  font-size: 14px;
+  transition: opacity 0.2s ease;
+}
+
+#clear-history:hover {
+  opacity: 0.85;
+}
+.history p {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.history p:hover {
+  background: rgba(255, 149, 0, 0.2);
+}
