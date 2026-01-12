@@ -1,2 +1,2 @@
 # CodeAlpha_Calculator
-Calculator using HTML, CSS, and JavaScript
+Includes HTML, CSS, and JavaScript files for the calculator application.
